@@ -5,8 +5,9 @@
 
 ## Requirements
 
-- Python 3.10.5
-- Docker (for containerization)
+- [Python 3.10.5](https://www.python.org/downloads/release/python-3105/)
+- [Python Venv](https://docs.python.org/3/library/venv.html)
+- [Docker (for containerization)](https://www.docker.com/)
 
 
 ## Installation
@@ -56,6 +57,15 @@ uvicorn app.server:app --host 0.0.0.0 --port 8000 --reload
 
 ## Docker Config
 ...
+
+## API Documentation
+```bash
+{{base_project_url}}/docs
+```
+Example
+```bash
+http://127.0.0.1:8000/docs
+```
 
 ## Base Project Structure
 ```bash
