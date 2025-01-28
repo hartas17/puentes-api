@@ -1,0 +1,33 @@
+from pydantic import BaseModel, Field
+from abc import ABC, abstractmethod
+from uuid import UUID
+from typing import Any, Dict
+from .filter import FilterSchema
+
+
+class GetTopicInfoResponseSchema(BaseModel):
+    id: UUID = Field(..., description="ID")
+    type: str = Field(..., description="Type")
+    description: str = Field(..., description="Description")
+
+    class Config:
+        orm_mode = True
+
+
+
+class CreateTopicResponseSchema(BaseModel):
+    type: str = Field(..., description="Type")
+    description: str = Field(..., description="Description")
+
+    class Config:
+        orm_mode = True
+
+
+class TopicProcessor(ABC):
+    def __init__(self, filter_data: FilterSchema):
+        self.filter_data = filter_data
+
+    @abstractmethod
+    def process(self) -> Dict[str, Any]:
+        """Implement in child"""
+        pass
