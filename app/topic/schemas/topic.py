@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 from uuid import UUID
 from typing import Any, Dict
 from .filter import FilterSchema
+from ...weather.schemas.weather import WeatherRequestSchema
 
 
 class GetTopicInfoResponseSchema(BaseModel):
@@ -31,3 +32,7 @@ class TopicProcessor(ABC):
     def process(self) -> Dict[str, Any]:
         """Implement in child"""
         pass
+
+class TopicWeatherProcessor(ABC):
+    def __init__(self, filter_data: WeatherRequestSchema):
+        self.filter_data = filter_data

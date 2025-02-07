@@ -3,6 +3,7 @@ import logging
 from typing import List, Dict
 from fastapi import APIRouter, Depends, Query
 
+from app.topic.enums.topics import TopicEnum
 from app.topic.schemas import (
     ExceptionResponseSchema,
     GetTopicInfoResponseSchema,
@@ -11,6 +12,7 @@ from app.topic.schemas import (
 )
 from app.topic.services import TopicService
 from app.topic.services.topic_processor import TopicProcessorFactory
+from app.weather.schemas.weather import WeatherRequestSchema
 
 topic_router = APIRouter()
 
@@ -38,13 +40,26 @@ async def create_user(request: CreateTopicResponseSchema):
 
 
 @topic_router.post(
-    "/query/",
+    "/query/sport",
     response_model=Dict,
     responses={"400": {"model": ExceptionResponseSchema}},
 )
 async def get_topic_info(
     request: FilterSchema,
 ):
-    processor = await TopicProcessorFactory.get_processor(request)
+    processor = await TopicProcessorFactory.get_processor(request, TopicEnum.SPORTS.value)
+    result = await processor.process()
+    return  result
+
+
+@topic_router.post(
+    "/query/weather",
+    response_model=Dict,
+    responses={"400": {"model": ExceptionResponseSchema}},
+)
+async def get_topic_info(
+    request: WeatherRequestSchema,
+):
+    processor = await TopicProcessorFactory.get_processor(request, TopicEnum.WEATHER.value)
     result = await processor.process()
     return  result
