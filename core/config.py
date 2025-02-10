@@ -19,6 +19,12 @@ class Config(BaseSettings):
     REDIS_PORT: int = 6379
     API_FOOTBALL_BASE_URL: str = ""
     API_FOOTBALL_API_KEY: str = ""
+    API_WEATHER_BASE_URL: str = ""
+    API_WEATHER_API_KEY: str = ""
+    API_GEO_BASE_URL: str = ""
+    API_GEO_API_KEY: str = ""
+    API_MARKET_API_KEY: str = ""
+    API_MARKET_BASE_URL: str = ""
 
 
     class Config:

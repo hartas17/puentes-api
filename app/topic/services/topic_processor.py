@@ -1,7 +1,9 @@
 import logging
 from abc import ABC, abstractmethod
 from typing import Any, Dict
+from pydantic import BaseModel
 
+from app.market.services.market_processor import MarketProcessor
 from app.sport.services.sport import SportProcessor
 from app.weather.services.weather import WeatherProcessor
 from app.topic.enums.topics import TopicEnum
@@ -22,15 +24,13 @@ class TopicProcessorFactory:
     processors = {
         TopicEnum.SPORTS.value: SportProcessor,
         TopicEnum.WEATHER.value: WeatherProcessor,
-        #TopicEnum.CRYPTO.value: CriptoProcessor,
-        #TopicEnum.STOCKS.value: StockProcessor,
+        TopicEnum.MARKET.value: MarketProcessor,
         #TopicEnum.FLIGHTS.value: FlightProcessor,
     }
 
     @classmethod
-    async def get_processor(cls, filter_data: FilterSchema) -> TopicProcessor:
-        logging.debug(filter_data.type)
-        processor_class = cls.processors.get(filter_data.type)
+    async def get_processor(cls, filter_data: BaseModel, type: str) -> TopicProcessor:
+        processor_class = cls.processors.get(type)
         if not processor_class:
             raise TopicNotFoundException
         return processor_class(filter_data)
