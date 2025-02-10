@@ -43,6 +43,13 @@ WRITER_DB_URL=postgres://user:password@localhost/dbname # Specify your db config
 READER_DB_URL=postgres://user:password@localhost/dbname # Specify your db config
 SECRET_KEY=mysecretkey
 DEBUG=True
+
+API_WEATHER_BASE_URL = "https://api.stormglass.io/v2/weather/point"
+API_WEATHER_API_KEY = API-KEY from stormglass
+API_GEO_BASE_URL = "https://api.geoapify.com/v1/geocode/search"
+API_GEO_API_KEY = API_KEY from geoapify
+API_MARKET_BASE_URL = "https://www.alphavantage.co/query"
+API_MARKET_API_KEY = API-KEY from alphavantage
 ```
 
 ### Run migrations
@@ -73,6 +80,11 @@ http://127.0.0.1:8000/docs
 
 ## Weather API Request
 The `/query/weather` endpoint allows users to fetch current and forecasted weather information.
+
+### API provider
+[stormglass](https://stormglass.io/) - Weather API
+
+[geoapify](https://www.geoapify.com/) - City to Geo API
 
 ### Endpoint
 ```POST /query/weather```
@@ -151,6 +163,9 @@ The `/query/weather` endpoint allows users to fetch current and forecasted weath
 
 ## Market API Request
 The `/query/market` endpoint allows users to fetch crypto, forex, and stock data from AlphaVantage.
+
+### API provider
+[alphavantage](https://www.alphavantage.co/documentation/) - Market API
 
 ### endpoint
 ```POST /query/market```
