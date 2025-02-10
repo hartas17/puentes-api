@@ -3,6 +3,7 @@ import logging
 from typing import List, Dict
 from fastapi import APIRouter, Depends, Query
 
+from app.market.schemas.market import MarketFilterSchema
 from app.topic.enums.topics import TopicEnum
 from app.topic.schemas import (
     ExceptionResponseSchema,
@@ -63,3 +64,14 @@ async def get_topic_info(
     processor = await TopicProcessorFactory.get_processor(request, TopicEnum.WEATHER.value)
     result = await processor.process()
     return  result
+
+
+@topic_router.post(
+    "/query/market",
+    response_model=Dict,
+    responses={"400": {"model": ExceptionResponseSchema}},
+)
+async def get_market_info(request: MarketFilterSchema):
+    processor = await TopicProcessorFactory.get_processor(request, TopicEnum.MARKET.value)
+    result = await processor.process()
+    return result

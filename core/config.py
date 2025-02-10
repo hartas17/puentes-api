@@ -23,6 +23,8 @@ class Config(BaseSettings):
     API_WEATHER_API_KEY: str = ""
     API_GEO_BASE_URL: str = ""
     API_GEO_API_KEY: str = ""
+    API_MARKET_API_KEY: str = ""
+    API_MARKET_BASE_URL: str = ""
 
 
     class Config:

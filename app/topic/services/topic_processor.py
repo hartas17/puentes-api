@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict
 from pydantic import BaseModel
 
+from app.market.services.market_processor import MarketProcessor
 from app.sport.services.sport import SportProcessor
 from app.weather.services.weather import WeatherProcessor
 from app.topic.enums.topics import TopicEnum
@@ -23,8 +24,7 @@ class TopicProcessorFactory:
     processors = {
         TopicEnum.SPORTS.value: SportProcessor,
         TopicEnum.WEATHER.value: WeatherProcessor,
-        #TopicEnum.CRYPTO.value: CriptoProcessor,
-        #TopicEnum.STOCKS.value: StockProcessor,
+        TopicEnum.MARKET.value: MarketProcessor,
         #TopicEnum.FLIGHTS.value: FlightProcessor,
     }
 
