@@ -1,14 +1,21 @@
-FROM tiangolo/uvicorn-gunicorn-fastapi:python3.8
-MAINTAINER Hide <jose@manuelcan.com>
+# docker/api/Dockerfile
 
-COPY . /home
-WORKDIR /home
-ENV ENV=dev
-RUN pip install "-r requirements.txt"
-ENV DOCKERIZE_VERSION v0.6.1
-RUN wget https://github.com/jwilder/dockerize/releases/download/$DOCKERIZE_VERSION/dockerize-linux-amd64-$DOCKERIZE_VERSION.tar.gz \
-    && tar -C /usr/local/bin -xzvf dockerize-linux-amd64-$DOCKERIZE_VERSION.tar.gz \
-    && rm dockerize-linux-amd64-$DOCKERIZE_VERSION.tar.gz
+# Usa la imagen oficial de Python
+FROM python:3.10
+RUN echo "Dockerfile is being executed"
+# Establece el directorio de trabajo dentro del contenedor
+COPY . /app
 
-RUN chmod +x /home/docker/api/startup.sh
-ENTRYPOINT /home/docker/api/startup.sh
+WORKDIR /app
+
+# Copia los archivos de requerimientos y los instala
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copia el resto del código de la aplicación
+
+# Expone el puerto 8000
+EXPOSE 8000
+
+# Comando para correr la aplicación
+CMD ["uvicorn", "app.server:app", "--host", "0.0.0.0", "--port", "8000"]
