@@ -50,6 +50,10 @@ API_GEO_BASE_URL = "https://api.geoapify.com/v1/geocode/search"
 API_GEO_API_KEY = API_KEY from geoapify
 API_MARKET_BASE_URL = "https://www.alphavantage.co/query"
 API_MARKET_API_KEY = API-KEY from alphavantage
+API_SPORT_BASE_URL = "https://api.sportradar.com"
+API_SPORT_API_KEY = API-KEY from api.sportradar
+API_FLIGHT_BASE_URL = "https://api.aviationstack.com"
+API_FLIGHT_API_KEY = API-KEY from aviationstack
 ```
 
 ### Run migrations
@@ -63,7 +67,9 @@ uvicorn app.server:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 ## Docker Config
-...
+```bash
+docker-compose --env-file .env  up --build
+```
 
 ## API Documentation
 The API provides multiple endpoints to retrieve information on different topics, including sports, weather, and market data (crypto, forex, stocks).
@@ -87,7 +93,9 @@ The `/query/weather` endpoint allows users to fetch current and forecasted weath
 [geoapify](https://www.geoapify.com/) - City to Geo API
 
 ### Endpoint
-```POST /query/weather```
+``` http
+POST /query/weather
+```
 
 #### **📌 Request Body Parameters**
 | Parameter             | Type      | Required | Description |
@@ -168,7 +176,9 @@ The `/query/market` endpoint allows users to fetch crypto, forex, and stock data
 [alphavantage](https://www.alphavantage.co/documentation/) - Market API
 
 ### endpoint
-```POST /query/market```
+```http
+POST /query/market
+```
 
 #### **📌 Request Body Parameters**
 | Parameter       | Type    | Required | Description |
