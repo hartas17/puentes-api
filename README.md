@@ -54,6 +54,8 @@ API_SPORT_BASE_URL = "https://api.sportradar.com"
 API_SPORT_API_KEY = API-KEY from api.sportradar
 API_FLIGHT_BASE_URL = "https://api.aviationstack.com"
 API_FLIGHT_API_KEY = API-KEY from aviationstack
+API_FOOTBALL_BASE_URL = "https://v3.football.api-sports.io"
+API_FOOTBALL_API_KEY = API-KEY from football.api
 ```
 
 ### Run migrations
