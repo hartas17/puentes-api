@@ -3,6 +3,8 @@ from abc import ABC, abstractmethod
 from uuid import UUID
 from typing import Any, Dict
 from .filter import FilterSchema
+from ...flight.schemas.flight_filter import FlightFilterSchema
+from ...sport.schemas.sport_filter import SportFilterSchema
 from ...weather.schemas.weather import WeatherRequestSchema
 
 
@@ -35,4 +37,12 @@ class TopicProcessor(ABC):
 
 class TopicWeatherProcessor(ABC):
     def __init__(self, filter_data: WeatherRequestSchema):
+        self.filter_data = filter_data
+
+class TopicSportProcessor(ABC):
+    def __init__(self, filter_data: SportFilterSchema):
+        self.filter_data = filter_data
+
+class TopicFlightProcessor(ABC):
+    def __init__(self, filter_data: FlightFilterSchema):
         self.filter_data = filter_data

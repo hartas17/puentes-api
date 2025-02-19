@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from typing import Dict
 
 
 class BaseSportProvider(ABC):
@@ -8,8 +9,16 @@ class BaseSportProvider(ABC):
         pass
 
     @abstractmethod
-    def get_league_id(self, name: str) -> dict:
-        """Fetches information about a specific league."""
+    def get_league_id_by_name(self, name: str) -> dict:
+        """Fetches information about a specific league by name."""
         pass
 
+    @abstractmethod
+    def get_league_id_by_team_id(self, name: str) -> dict:
+        """Fetches information about a specific league by team."""
+        pass
 
+    @abstractmethod
+    def get_last_match_score(self, sport: str, team: str, league: str = None) -> dict:
+        """Fetches information about a specific league by team."""
+        pass
