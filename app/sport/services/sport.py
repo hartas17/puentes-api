@@ -20,5 +20,5 @@ class SportProcessor(TopicProcessor):
         else:
             raise ValueError(f"Sport '{sport}' is not supported.")
 
-        team_info = client.get_last_match_score(sport, team, league)
+        team_info = client.get_last_match_score(sport, team, season, league)
         return team_info

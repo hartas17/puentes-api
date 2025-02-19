@@ -9,7 +9,6 @@ class ApiFootballProvider(BaseSportProvider):
     def __init__(self):
         self.base_url = config.API_FOOTBALL_BASE_URL
         self.api_key = config.API_FOOTBALL_API_KEY
-        self.season = 2023
         self.session = requests.Session()  # Optimiza la reutilización de conexiones
 
     def headers(self) -> dict:
@@ -33,7 +32,7 @@ class ApiFootballProvider(BaseSportProvider):
         except requests.RequestException as e:
             raise RuntimeError(f"API request failed: {e}")
 
-    def get_team_info(self, sport: str, team: str, league: str = None) -> dict:
+    def get_team_info(self, sport: str, team: str, season: str, league: str = None) -> dict:
         """Fetches team statistics for a given sport and team."""
         if sport.lower() != "soccer":
             raise ValueError(f"Sport '{sport}' is not supported by API-Football.")
@@ -48,7 +47,7 @@ class ApiFootballProvider(BaseSportProvider):
 
         params = {
             "team": 42,
-            "season": self.season
+            "season": season
         }
 
         return self._make_request("teams/statistics", params)
@@ -76,23 +75,20 @@ class ApiFootballProvider(BaseSportProvider):
         return data[0]["league"]["id"]  # Extract first match
 
 
-    def get_last_match_score(self, sport: str, team: str, league: str = None) -> dict:
+    def get_last_match_score(self, sport: str, team: str, season: str, league: str = None) -> dict:
         """Extracts the last match score in a standardized JSON format."""
 
         if sport.lower() != "soccer":
             raise ValueError(f"Sport '{sport}' is not supported by API-Football.")
-        """   
         league_id = self.get_league_id_by_name(league) if league else None
         if league_id is not None:
             team_id = self.get_team_id(team, league_id)
         else:
             team_id = self.get_team_id(team)
-            league_id = self.get_league_id_by_team_id(team_id)
-        """
 
         params = {
-            "team": 42,
-            "season": self.season
+            "team": team_id,
+            "season": season
         }
 
         matches =  self._make_request("/fixtures", params)

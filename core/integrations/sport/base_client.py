@@ -4,7 +4,7 @@ from typing import Dict
 
 class BaseSportProvider(ABC):
     @abstractmethod
-    def get_team_info(self, sport: str, team: str, league: str) -> dict:
+    def get_team_info(self, sport: str, team: str, season: str, league: str) -> dict:
         """Fetches information about a specific team."""
         pass
 
@@ -19,6 +19,6 @@ class BaseSportProvider(ABC):
         pass
 
     @abstractmethod
-    def get_last_match_score(self, sport: str, team: str, league: str = None) -> dict:
+    def get_last_match_score(self, sport: str, team: str, season: str = 2025, league: str = None) -> dict:
         """Fetches information about a specific league by team."""
         pass
