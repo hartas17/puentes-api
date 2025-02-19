@@ -3,6 +3,7 @@ import logging
 from typing import List, Dict
 from fastapi import APIRouter, Depends, Query
 
+from app.flight.schemas.flight_filter import FlightFilterSchema
 from app.market.schemas.market import MarketFilterSchema
 from app.sport.schemas.sport_filter import SportFilterSchema
 from app.topic.enums.topics import TopicEnum
@@ -74,5 +75,16 @@ async def get_topic_info(
 )
 async def get_market_info(request: MarketFilterSchema):
     processor = await TopicProcessorFactory.get_processor(request, TopicEnum.MARKET.value)
+    result = await processor.process()
+    return result
+
+
+@topic_router.post(
+    "/query/flight",
+    response_model=Dict,
+    responses={"400": {"model": ExceptionResponseSchema}},
+)
+async def get_flight_info(request: FlightFilterSchema):
+    processor = await TopicProcessorFactory.get_processor(request, TopicEnum.FLIGHTS.value)
     result = await processor.process()
     return result

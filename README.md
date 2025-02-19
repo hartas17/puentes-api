@@ -273,6 +273,10 @@ The `/query/market` endpoint allows users to fetch crypto, forex, and stock data
 ## Sports API Request
 The `/query/sport` endpoint allows users to fetch the latest match results for a specific team.
 
+### API provider
+[api-football](https://www.api-football.com/) - Sport API
+
+
 ### Endpoint
 ```http
 POST /query/sport
@@ -329,6 +333,81 @@ POST /query/sport
     }
 }
 ```
+
+## Flight API Request
+The `/query/flight` endpoint allows users to track flights in real-time, including **status updates, departure/arrival times, terminals, and gates**.
+
+### API provider
+[aviationstack](https://aviationstack.com/documentation) - Flight API
+
+### Endpoint
+```http
+POST /query/flight
+```
+
+
+### **📌 Request Body Parameters**
+| Parameter               | Type     | Required | Description                                                                        |
+|-------------------------|---------|----------|------------------------------------------------------------------------------------|
+| `type`                 | `string` | ✅ | Must be `"flight"`                                                                 |
+| `user`                 | `string` | ✅ | User ID requesting flight information                                              |
+| `flight_number`        | `string` | ❌ | Flight number (e.g., `"AA100"`)                                                    |
+| `flight_date`          | `string` | ❌ | Flight date in `YYYY-MM-DD` format                                                 |
+| `airline_name`         | `string` | ❌ | Full airline name (e.g., `"American Airlines"`)                                    |
+| `airline_iata`         | `string` | ❌ | Airline IATA code (e.g., `"AA"`)                                                   |
+| `airline_icao`         | `string` | ❌ | Airline ICAO code (e.g., `"AAL"`)                                                  |
+| `flight_status`        | `string` | ❌ | Flight status (`"scheduled"`, `"active"`, `"landed"`, `"cancelled"`,`"incident"`,`"diverted"`) |
+| `dep_iata`            | `string` | ❌ | Departure airport IATA code (e.g., `"JFK"`)                                        |
+| `arr_iata`            | `string` | ❌ | Arrival airport IATA code (e.g., `"LAX"`)                                          |
+| `dep_icao`            | `string` | ❌ | Departure airport ICAO code (e.g., `"KJFK"`)                                       |
+| `arr_icao`            | `string` | ❌ | Arrival airport ICAO code (e.g., `"KLAX"`)                                         |
+| `arr_scheduled_time_dep` | `string` | ❌ | Scheduled departure date (`YYYY-MM-DD`)                                            |
+| `arr_scheduled_time_arr` | `string` | ❌ | Scheduled arrival date (`YYYY-MM-DD`)                                              |
+
+### Example Requests
+```json
+{
+  "type": "flight",
+  "user": "user@email.com",
+  "dep_iata": "JFK",
+  "arr_iata": "LAX"
+}
+```
+
+### Example Response
+```json
+{
+  "flight_number": "1",
+  "flight_status": "landed",
+  "flight_date": "2025-02-18",
+  "airline": {
+    "name": "American Airlines",
+    "iata": "AA",
+    "icao": "AAL"
+  },
+  "departure": {
+    "airport": "John F Kennedy International",
+    "iata": "JFK",
+    "icao": "KJFK",
+    "scheduled_time": "2025-02-18T06:59:00+00:00",
+    "actual_time": "2025-02-18T07:29:00+00:00",
+    "terminal": "8",
+    "gate": "3",
+    "delay_minutes": 30
+  },
+  "arrival": {
+    "airport": "Los Angeles International",
+    "iata": "LAX",
+    "icao": "KLAX",
+    "scheduled_time": "2025-02-18T10:28:00+00:00",
+    "actual_time": "2025-02-18T10:29:00+00:00",
+    "terminal": "4",
+    "gate": "48B",
+    "delay_minutes": 1
+  }
+}
+```
+
 
 
 ## Base Project Structure

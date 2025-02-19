@@ -3,6 +3,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict
 from pydantic import BaseModel
 
+from app.flight.services.flight import FlightProcessor
 from app.market.services.market_processor import MarketProcessor
 from app.sport.services.sport import SportProcessor
 from app.weather.services.weather import WeatherProcessor
@@ -25,7 +26,7 @@ class TopicProcessorFactory:
         TopicEnum.SPORTS.value: SportProcessor,
         TopicEnum.WEATHER.value: WeatherProcessor,
         TopicEnum.MARKET.value: MarketProcessor,
-        #TopicEnum.FLIGHTS.value: FlightProcessor,
+        TopicEnum.FLIGHTS.value: FlightProcessor,
     }
 
     @classmethod

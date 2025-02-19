@@ -27,6 +27,8 @@ class Config(BaseSettings):
     API_MARKET_BASE_URL: str = ""
     API_SPORT_BASE_URL: str = ""
     API_SPORT_API_KEY: str = ""
+    API_FLIGHT_BASE_URL: str = ""
+    API_FLIGHT_API_KEY: str = ""
 
 
     class Config:
