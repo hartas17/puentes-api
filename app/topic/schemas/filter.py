@@ -9,7 +9,6 @@ class FilterSchema(BaseModel):
     user: str = Field(None, description="ID of the user requesting the topic information")
     date: Optional[str] = Field(default=None, description="Date or range for filtering the data")
     keywords: Optional[List[SportEnum]] = Field(default=None, description="List of keywords for filtering")
-    location: Optional[str] = Field(default=None, description="Location filter for topics like weather or flights")
     extra: Optional[Dict[str, str]] = Field(
         default=None,
         description="Extra parameters for filtering, specific to the type of topic",
@@ -22,7 +21,6 @@ class FilterSchema(BaseModel):
                 "user": "user@email.com",
                 "date": "01-01-2025",
                 "keywords": ["soccer"],
-                "location": "stadium",
                 "extra": {
                     "team": "arsenal",
                     "league": "premier league",

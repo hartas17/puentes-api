@@ -25,6 +25,8 @@ class Config(BaseSettings):
     API_GEO_API_KEY: str = ""
     API_MARKET_API_KEY: str = ""
     API_MARKET_BASE_URL: str = ""
+    API_SPORT_BASE_URL: str = ""
+    API_SPORT_API_KEY: str = ""
 
 
     class Config:

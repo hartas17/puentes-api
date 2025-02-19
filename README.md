@@ -270,6 +270,67 @@ The `/query/market` endpoint allows users to fetch crypto, forex, and stock data
 }
 ```
 
+## Sports API Request
+The `/query/sport` endpoint allows users to fetch the latest match results for a specific team.
+
+### Endpoint
+```http
+POST /query/sport
+```
+
+
+### **📌 Request Body Parameters**
+| Parameter        | Type    | Required | Description                                                   |
+|------------------|--------|-----------|---------------------------------------------------------------|
+| `type`           | `string` | ✅ | Sports type: `"soccer"`, `"baseball"`, or `"basketball"`      |
+| `user`           | `string` | ✅ | User ID requesting market data                                |
+| `season`           | `string` | ✅ | Specific date for filtering (not currently used)              |
+| `quote_currency` | `string` | ❌ | Required for **crypto** and **forex**, ignored for **stocks** |
+| `extra`          | `dict`   | ❌ | Additional parameters                                         |
+
+### Example Requests
+```json
+{
+    "type": "soccer",
+    "user": "user@email.com",
+    "season": "2023",
+    "extra": {
+        "team": "arsenal"
+    }
+}
+```
+
+### Example Response
+```json
+{
+    "match_date": "2024-05-19T15:00:00+00:00",
+    "league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "logo": "https://media.api-sports.io/football/leagues/39.png",
+        "flag": "https://media.api-sports.io/flags/gb-eng.svg"
+    },
+    "teams": {
+        "home": {
+            "id": 42,
+            "name": "Arsenal",
+            "logo": "https://media.api-sports.io/football/teams/42.png",
+            "score": 2,
+            "winner": true
+        },
+        "away": {
+            "id": 45,
+            "name": "Everton",
+            "logo": "https://media.api-sports.io/football/teams/45.png",
+            "score": 1,
+            "winner": false
+        }
+    }
+}
+```
+
+
 ## Base Project Structure
 ```bash
 puentes_api/ 

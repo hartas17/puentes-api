@@ -4,6 +4,7 @@ from typing import List, Dict
 from fastapi import APIRouter, Depends, Query
 
 from app.market.schemas.market import MarketFilterSchema
+from app.sport.schemas.sport_filter import SportFilterSchema
 from app.topic.enums.topics import TopicEnum
 from app.topic.schemas import (
     ExceptionResponseSchema,
@@ -46,7 +47,7 @@ async def create_user(request: CreateTopicResponseSchema):
     responses={"400": {"model": ExceptionResponseSchema}},
 )
 async def get_topic_info(
-    request: FilterSchema,
+    request: SportFilterSchema,
 ):
     processor = await TopicProcessorFactory.get_processor(request, TopicEnum.SPORTS.value)
     result = await processor.process()
