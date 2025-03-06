@@ -3,6 +3,7 @@ import logging
 from typing import Dict
 from sqlalchemy.future import select
 
+from app.flight.enums.flight_status import FlightStatusEnum
 from core.config import config
 from core.db.db import AsyncSessionLocal
 from app.topic.models.api_rule import ApiRule
@@ -27,7 +28,19 @@ class RuleEvaluator:
         if not operator:
             raise ValueError(f"Invalid operator: {condition['operator']}")
 
-        threshold = float(condition["value"])
+        threshold = condition["value"]
+
+        # Convert flight status strings to numerical values
+        if isinstance(value, str):
+            value = FlightStatusEnum.get_value(value)
+            if value is None:
+                raise ValueError(f"Invalid flight status: {condition['value']}")
+
+        if isinstance(threshold, str):
+            threshold = FlightStatusEnum.get_value(threshold)
+            if threshold is None:
+                raise ValueError(f"Invalid flight status: {condition['value']}")
+
         return eval(f"{value} {operator} {threshold}")
 
     @staticmethod

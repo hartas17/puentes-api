@@ -517,6 +517,25 @@ POST /topic/rules
   "active": true
 }
 ```
+#### Flight
+```json
+{
+  "topic": "flights",
+  "source": "aviationstack",
+  "query_params": {
+    "type": "flight",
+    "user": "user@email.com",
+    "dep_iata": "JFK",
+    "arr_iata": "LAX"
+  },
+  "condition": {
+    "variable": "flight_status",
+    "value": "landed",
+    "operator": "eq"
+  },
+  "active": true
+}
+```
 
 
 ## Base Project Structure

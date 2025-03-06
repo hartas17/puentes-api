@@ -11,7 +11,7 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 
-logger = logging.getLogger("fastapi-demo")
+logger = logging.getLogger("MarketProcessor")
 
 class MarketProcessor(TopicProcessor):
     async def process(self) -> Dict[str, Any]:
@@ -43,7 +43,7 @@ class MarketProcessor(TopicProcessor):
         MarketProcessor.validate_data(params)  # Ensure the request data is valid
 
         provider = ApiMarketProvider()
-        location_schema = MarketFilterSchema(**params )
+        location_schema = MarketFilterSchema(**params)
         logger.info(f"🔹 Valor enviado para market: {location_schema}")
 
         market_data = provider.get_market_data(location_schema.dict())
