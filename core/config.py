@@ -29,6 +29,7 @@ class Config(BaseSettings):
     API_SPORT_API_KEY: str = ""
     API_FLIGHT_BASE_URL: str = ""
     API_FLIGHT_API_KEY: str = ""
+    PUENTES_URL: str=""
 
 
     class Config:

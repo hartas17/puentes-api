@@ -39,6 +39,10 @@ class TopicWeatherProcessor(ABC):
     def __init__(self, filter_data: WeatherRequestSchema):
         self.filter_data = filter_data
 
+    @staticmethod
+    def evaluate(value: float, condition: str, threshold: float) -> bool:
+        return eval(f"{value} {condition} {threshold}")
+
 class TopicSportProcessor(ABC):
     def __init__(self, filter_data: SportFilterSchema):
         self.filter_data = filter_data

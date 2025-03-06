@@ -3,7 +3,9 @@ from typing import Optional, List
 from sqlalchemy import or_, select, and_
 
 from app.topic.models import Topic
+from app.topic.models.api_rule import ApiRule
 from app.topic.schemas import FilterSchema
+from app.topic.schemas.rule_schema import RuleSchema
 from core.db import Transactional, session
 from core.exceptions import (
     DuplicateTopicException,
@@ -60,5 +62,13 @@ class TopicService:
         topic = result.scalars().first()
         if not topic:
             raise TopicNotFoundException
+
+        return topic
+
+    @Transactional()
+    async def create_task(
+            self, rule: RuleSchema) -> str:
+        topic = ApiRule(**rule.dict())
+        session.add(topic)
 
         return topic

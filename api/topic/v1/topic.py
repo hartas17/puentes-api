@@ -2,20 +2,25 @@ import logging
 
 from typing import List, Dict
 from fastapi import APIRouter, Depends, Query
+from sqlalchemy.orm import Session
 
 from app.flight.schemas.flight_filter import FlightFilterSchema
 from app.market.schemas.market import MarketFilterSchema
 from app.sport.schemas.sport_filter import SportFilterSchema
 from app.topic.enums.topics import TopicEnum
+from app.topic.models.api_rule import ApiRule
 from app.topic.schemas import (
     ExceptionResponseSchema,
     GetTopicInfoResponseSchema,
     CreateTopicResponseSchema,
     FilterSchema
 )
+from app.topic.schemas.rule_schema import RuleSchema
 from app.topic.services import TopicService
 from app.topic.services.topic_processor import TopicProcessorFactory
 from app.weather.schemas.weather import WeatherRequestSchema
+from core.db import session
+from core.db.db import get_db
 
 topic_router = APIRouter()
 
@@ -88,3 +93,10 @@ async def get_flight_info(request: FlightFilterSchema):
     processor = await TopicProcessorFactory.get_processor(request, TopicEnum.FLIGHTS.value)
     result = await processor.process()
     return result
+
+
+@topic_router.post("/rules/")
+async def create_rule(rule: RuleSchema, db: Session = Depends(get_db)):
+    await TopicService().create_task(rule)
+    return {"success": True}
+
