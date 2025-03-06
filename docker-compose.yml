@@ -1,3 +1,5 @@
+version: '3.8'
+
 services:
   api:
     build:
@@ -5,6 +7,8 @@ services:
       dockerfile: docker/api/Dockerfile
     container_name: api
     hostname: api
+    env_file:
+      - ./.env
     ports:
       - '8000:8000'
     networks:
@@ -12,27 +16,69 @@ services:
     tty: true
     volumes:
       - .:/app
-#  db:
-#    build:
-#      context: .
-#      dockerfile: docker/db/Dockerfile
-#    container_name: db
-#    hostname: db
-#    ports:
-#      - '3306:3306'
-#    networks:
-#      - backend
-#  redis:
-#    build:
-#      context: .
-#      dockerfile: docker/redis/Dockerfile
-#    container_name: redis
-#    hostname: redis
-#    ports:
-#      - '6379:6379'
-#    networks:
-#      - backend
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgres:15
+    container_name: db
+    hostname: db
+    env_file:
+      - ./.env
+    networks:
+      - backend
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+
+  redis:
+    image: redis:alpine
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - backend
+
+  celery_worker:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    container_name: celery_worker
+    command: celery -A celery_task.celery_app worker --loglevel=info
+    depends_on:
+      - redis
+      - api
+    env_file:
+      - ./.env
+    networks:
+      - backend
+    volumes:
+      - .:/app
+    restart: always
+
+  celery_beat:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    container_name: celery_beat
+    command: celery -A celery_task.celery_app beat --loglevel=info
+    depends_on:
+      - redis
+      - api
+    env_file:
+      - ./.env
+    networks:
+      - backend
+    volumes:
+      - .:/app
+    restart: always
 
 networks:
   backend:
     driver: 'bridge'
+
+volumes:
+  postgres-data:

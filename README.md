@@ -73,6 +73,31 @@ uvicorn app.server:app --host 0.0.0.0 --port 8000 --reload
 docker-compose --env-file .env  up --build
 ```
 
+## Start Redis(Required)
+```bash
+redis-server
+sudo systemctl start redis
+```
+
+# Run Celery Worker and Beat Debug
+```bash
+celery -A celery_task.worker worker --loglevel=info
+celery -A celery_task.celery_app.celery_app beat --loglevel=info
+```
+
+# Run Celery Worker and Beat Debug
+```bash
+celery -A celery_task.worker worker --loglevel=debug
+celery -A celery_task.celery_app.celery_app beat --loglevel=debug
+```
+
+## AsyncTask With Docker
+```bash
+docker logs -f celery_worker
+docker logs -f celery_beat
+docker-compose up -d
+```
+
 ## API Documentation
 The API provides multiple endpoints to retrieve information on different topics, including sports, weather, and market data (crypto, forex, stocks).
 
@@ -420,6 +445,78 @@ POST /query/flight
 }
 ```
 
+## AsynctTask
+The `/topic/rules` endpoint allows users to schedule asynct task aler.
+
+
+### Endpoint
+```http
+POST /topic/rules
+```
+
+
+### 📌 Request Body Parameters
+
+| **Parameter**    | **Type**    | **Required** | **Description** |
+|-----------------|------------|------------|----------------|
+| `topic`        | `string`    | ✅ | Defines the topic of the rule: `"weather"`, `"market"`, `"sport"`, `"flights"` |
+| `source`       | `string`    | ❌  | API from which the data will be retrieved (e.g., `"stormglass"`, `"alphavantage"`) |
+| `query_params` | `object`    | ✅ | Specific parameters for the API (e.g., latitude/longitude for `weather`) |
+| `condition`    | `object`    | ✅ | Condition to evaluate, using `{ "variable": X, "value": Y, "operator": Z }` format |
+| `active`       | `boolean`   | ✅ | Indicates if the rule is enabled (`true`) or disabled (`false`) |
+
+---
+
+### 📌 Available Operators in `condition`
+
+| **Operator** | **Symbol** | **Example** |
+|-------------|-----------|------------|
+| `eq` (equal) | `==` | `"temperature": 25, "operator": "eq"` → ✅ **Valid if temperature is exactly 25°C** |
+| `neq` (not equal) | `!=` | `"exchange_rate": 60000, "operator": "neq"` → ✅ **Valid if BTC/USD is different from 60,000** |
+| `gt` (greater than) | `>` | `"temperature": 30, "operator": "gt"` → ✅ **Valid if temperature is greater than 30°C** |
+| `gte` (greater than or equal) | `>=` | `"price": 250, "operator": "gte"` → ✅ **Valid if price is 250 or higher** |
+| `lt` (less than) | `<` | `"temperature": 10, "operator": "lt"` → ✅ **Valid if temperature is less than 10°C** |
+| `lte` (less than or equal) | `<=` | `"exchange_rate": 1.2, "operator": "lte"` → ✅ **Valid if exchange rate is 1.2 or lower** |
+
+
+
+### Example Requests
+#### Market
+```json
+{
+  "topic": "market",
+  "source": "null",
+  "query_params": {
+    "type": "crypto",
+    "user": "user@email.com",
+    "base_currency": "BTC",
+    "quote_currency": "EUR"
+  },
+  "condition": {
+    "variable": "price",
+    "value": "25",
+    "operator": "gte"
+  },
+  "active": true
+}
+```
+#### Wather
+```json
+{
+  "topic": "weather",
+  "source": "stormglass",
+  "query_params": {
+    "latitude": 40.7128,
+    "longitude": -74.006
+  },
+  "condition": {
+    "variable": "temperature",
+    "value": "25",
+    "operator": "gte"
+  },
+  "active": true
+}
+```
 
 
 ## Base Project Structure
