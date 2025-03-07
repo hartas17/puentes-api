@@ -65,7 +65,6 @@ class RuleEvaluator:
                 "feedback": rule.feedback
             }
 
-        # Hacer la petición fuera del contexto de la base de datos
         try:
             response = requests.post(endpoint_url, json=rule_data, timeout=10)
             response.raise_for_status()
