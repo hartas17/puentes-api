@@ -44,7 +44,7 @@ async def process_rules():
                     value = service.get_data(rule.query_params)
                     logger.info(f" Valor obtenido para {rule.topic}: {value}")
 
-                    if RuleEvaluator.evaluate(value, rule.condition):
+                    if RuleEvaluator.evaluate(value, rule.condition, rule.topic):
                         logger.info(f"Regla cumplida: {rule.topic} {rule.condition} (Actual: {value})")
                         await db.execute(
                             update(ApiRule)

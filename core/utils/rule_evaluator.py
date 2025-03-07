@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 class RuleEvaluator:
     @staticmethod
-    def evaluate(value: float, condition: Dict[str, str]) -> bool:
+    def evaluate(value: float, condition: Dict[str, str], type: str) -> bool:
         """Evaluates the retrieved value against the stored condition."""
         operators = {
             "eq": "==",
@@ -31,16 +31,18 @@ class RuleEvaluator:
         threshold = condition["value"]
 
         # Convert flight status strings to numerical values
-        if isinstance(value, str):
-            value = FlightStatusEnum.get_value(value)
-            if value is None:
-                raise ValueError(f"Invalid flight status: {condition['value']}")
+        if type == 'flight':
+            if isinstance(value, str):
+                value = FlightStatusEnum.get_value(value)
+                if value is None:
+                    raise ValueError(f"Invalid flight status: {condition['value']}")
 
-        if isinstance(threshold, str):
-            threshold = FlightStatusEnum.get_value(threshold)
-            if threshold is None:
-                raise ValueError(f"Invalid flight status: {condition['value']}")
-
+            if isinstance(threshold, str):
+                threshold = FlightStatusEnum.get_value(threshold)
+                if threshold is None:
+                    raise ValueError(f"Invalid flight status: {condition['value']}")
+        else:
+            threshold = float(condition["value"])
         return eval(f"{value} {operator} {threshold}")
 
     @staticmethod
