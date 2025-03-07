@@ -11,6 +11,7 @@ from core.exceptions import (
     DuplicateTopicException,
     TopicNotFoundException,
 )
+from core.exceptions.topics import TaskNotFoundException
 
 
 class TopicService:
@@ -72,3 +73,15 @@ class TopicService:
         session.add(topic)
 
         return topic
+
+    async def get_task_info(
+            self, task_id: str) -> str:
+        query = select(ApiRule).filter(ApiRule.id == task_id)
+        result = await session.execute(query)
+        rule = result.scalars().first()
+
+        if not rule:
+            raise TaskNotFoundException(status_code=404, detail="Task not found")
+
+        return rule
+

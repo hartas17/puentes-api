@@ -100,3 +100,21 @@ async def create_rule(rule: RuleSchema, db: Session = Depends(get_db)):
     await TopicService().create_task(rule)
     return {"success": True}
 
+
+@topic_router.get("/tasks/{task_id}", response_model=dict)
+async def get_task_status(task_id: str):
+    """
+    Retrieves the status of a tracked async task.
+    """
+    rule = await TopicService().get_task_info(task_id)
+
+    return {
+        "id": rule.id,
+        "topic": rule.topic,
+        "source": rule.source,
+        "query_params": rule.query_params,
+        "condition": rule.condition,
+        "active": rule.active,
+        "feedback": rule.feedback,  # Puede contener errores o logs
+        "last_checked": rule.updated_at if hasattr(rule, "updated_at") else None
+    }

@@ -10,3 +10,9 @@ class TopicNotFoundException(CustomException):
     code = 404
     error_code = "TOPIC__NOT_FOUND"
     message = "topic not found"
+
+
+class TaskNotFoundException(CustomException):
+    code = 404
+    error_code = "TASK__NOT_FOUND"
+    message = "task not found"
