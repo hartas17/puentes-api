@@ -31,7 +31,7 @@ class RuleEvaluator:
         threshold = condition["value"]
 
         # Convert flight status strings to numerical values
-        if type == 'flight':
+        if type == 'flights':
             if isinstance(value, str):
                 value = FlightStatusEnum.get_value(value)
                 if value is None:

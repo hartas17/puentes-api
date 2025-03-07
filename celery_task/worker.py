@@ -49,7 +49,7 @@ async def process_rules():
                         await db.execute(
                             update(ApiRule)
                             .where(ApiRule.id == rule.id)
-                            .values(active=False, feedback='Success')
+                            .values(active=False, feedback='Success', status=True, api_response = value.json())
                         )
                         await db.commit()
                         await RuleEvaluator.notify(rule.id)
@@ -61,7 +61,7 @@ async def process_rules():
                     await db.execute(
                         update(ApiRule)
                         .where(ApiRule.id == rule.id)
-                        .values(active=False, feedback=error_message)
+                        .values(active=False, feedback=error_message, status=False)
                     )
                     await db.commit()
                     await RuleEvaluator.notify(rule.id)
@@ -72,7 +72,7 @@ async def process_rules():
             await db.execute(
                 update(ApiRule)
                 .where(ApiRule.id == rule.id)
-                .values(active=False, feedback=error_message)
+                .values(active=False, feedback=error_message, status=False)
             )
             await db.commit()
             await RuleEvaluator.notify(rule.id)
